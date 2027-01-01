@@ -3,17 +3,6 @@
 
 const STORAGE_FB_CONFIG_KEY = 'agrisort_firebase_config_v1';
 
-const DEFAULT_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyAEtNAYhexn7M-PNc60EkjYGvQ57ldf6pE",
-  authDomain: "agrishort-iarc2026.firebaseapp.com",
-  databaseURL: "https://agrishort-iarc2026-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "agrishort-iarc2026",
-  storageBucket: "agrishort-iarc2026.firebasestorage.app",
-  messagingSenderId: "762212219193",
-  appId: "1:762212219193:web:e55d32ec70402f35b150e8",
-  measurementId: "G-MMP064KVEN"
-};
-
 class AgriSortFirebase {
   constructor() {
     this.app = null;
@@ -28,9 +17,13 @@ class AgriSortFirebase {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_FB_CONFIG_KEY) || 'null');
       if (saved && saved.databaseURL) return saved;
-      return DEFAULT_FIREBASE_CONFIG;
+      const envCfg = window.AGRISORT_ENV?.FIREBASE_CONFIG;
+      if (envCfg && envCfg.databaseURL && !String(envCfg.apiKey).startsWith('YOUR_')) {
+        return envCfg;
+      }
+      return null;
     } catch {
-      return DEFAULT_FIREBASE_CONFIG;
+      return window.AGRISORT_ENV?.FIREBASE_CONFIG || null;
     }
   }
 

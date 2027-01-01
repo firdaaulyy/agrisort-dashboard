@@ -1602,18 +1602,6 @@ function handleFirebaseStatus(isConnected, message) {
 
 function initFirebaseBridge() {
   let savedFb = window.agriFirebase?.getSavedConfig();
-  if (!savedFb && el.setFirebaseConfigJson && !el.setFirebaseConfigJson.value.trim()) {
-    const prefill = {
-      apiKey: "AIzaSyAEtNAYhexn7M-PNc60EkjYGvQ57ldf6pE",
-      authDomain: "agrishort-iarc2026.firebaseapp.com",
-      projectId: "agrishort-iarc2026",
-      storageBucket: "agrishort-iarc2026.firebasestorage.app",
-      messagingSenderId: "762212219193",
-      appId: "1:762212219193:web:e55d32ec70402f35b150e8",
-      measurementId: "G-MMP064KVEN"
-    };
-    el.setFirebaseConfigJson.value = JSON.stringify(prefill, null, 2);
-  }
   if (savedFb && el.setFirebaseConfigJson) {
     el.setFirebaseConfigJson.value = JSON.stringify(savedFb, null, 2);
     if (savedFb.databaseURL) el.setFirebaseUrl.value = savedFb.databaseURL;

@@ -57,8 +57,14 @@ agrisort-dashboard/
    git clone https://github.com/firdaaulyy/agrisort-dashboard.git
    cd agrisort-dashboard
    ```
-2. Jalankan *local HTTP server* menggunakan Python:
+2. Siapkan konfigurasi environment lokal (tidak ikut ter-commit ke Git):
+   ```bash
+   cp env.example.js env.js
+   cp .env.example .env
+   ```
+   Lalu isi kredensial Firebase Anda di `env.js` (atau langsung tempel melalui menu **Pengaturan** di dashboard).
+3. Jalankan *local HTTP server* menggunakan Python:
    ```bash
    python -m http.server 8765
    ```
-3. Buka browser dan kunjungi `http://127.0.0.1:8765`.
+4. Buka browser dan kunjungi `http://127.0.0.1:8765`.

@@ -3,3 +3,7 @@ Thumbs.db
 *.log
 .vscode/
 node_modules/
+.env
+.env.*
+!.env.example
+env.js
