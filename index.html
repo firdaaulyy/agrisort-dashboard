@@ -80,6 +80,13 @@
               <span id="sidebarReportCount" class="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">0</span>
             </button>
 
+            <button data-page="chatbot" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition cursor-pointer text-left">
+              <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+              <span>Asisten Chatbot</span>
+            </button>
+
             <button data-page="pengaturan" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition cursor-pointer text-left">
               <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -111,6 +118,10 @@
         <div class="flex items-center justify-between text-emerald-200/80">
           <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>ESP32 + Servo</span>
           <span class="text-emerald-400">OK</span>
+        </div>
+        <div class="flex items-center justify-between text-emerald-200/80 pt-1 border-t border-emerald-500/15">
+          <span class="flex items-center gap-2"><span id="fbStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>Firebase</span>
+          <span id="fbStatusText" class="text-amber-300">Lokal</span>
         </div>
       </div>
     </aside>
@@ -164,7 +175,7 @@
                     Pemantauan <span class="font-serif italic text-emerald-400">Real-Time</span> &amp; Mekanisme Pemisah
                   </h2>
                   <p class="text-sm text-emerald-100/60 mt-0.5">
-                    Pemilahan 3 wadah otomatis dengan servo kembali ke posisi awal (<span class="font-mono text-emerald-300">Home 90°</span>)
+                    Servo A (Mentah) &amp; Servo B (Setengah Matang) kembali ke <span class="font-mono text-emerald-300">Home</span>; Matang lurus ke ujung tanpa servo
                   </p>
                 </div>
                 <div class="flex items-center gap-2 text-xs font-mono">
@@ -193,10 +204,10 @@
               <!-- Telemetry Strip -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div class="rounded-xl bg-[#040907]/80 border border-emerald-500/20 p-4">
-                  <div class="text-xs uppercase tracking-wider text-emerald-300/60">Posisi Pemisah</div>
-                  <div class="mt-1.5 font-mono text-base font-semibold text-white flex items-center justify-between gap-2">
-                    <span id="servoAngleText">90° (Home)</span>
-                    <span id="servoTargetTag" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Siap</span>
+                  <div class="text-xs uppercase tracking-wider text-emerald-300/60">Status Servo A &amp; B</div>
+                  <div class="mt-1.5 font-mono text-sm font-semibold text-white flex items-center justify-between gap-2">
+                    <span id="servoAngleText">A: Home | B: Home</span>
+                    <span id="servoTargetTag" class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Siap</span>
                   </div>
                 </div>
                 <div class="rounded-xl bg-[#040907]/80 border border-emerald-500/20 p-4">
@@ -246,7 +257,7 @@
                   <span class="text-base font-semibold flex items-center gap-2 text-white">
                     <span class="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.6)]"></span>Matang
                   </span>
-                  <span class="text-xs font-mono text-emerald-200/60">Wadah 1</span>
+                  <span class="text-xs font-mono text-emerald-200/60">Ujung (Tanpa Servo)</span>
                 </div>
                 <div class="mt-3 flex items-baseline justify-between">
                   <span id="countMatang" class="text-4xl font-bold font-mono tabular-nums text-white">0</span>
@@ -262,7 +273,7 @@
                   <span class="text-base font-semibold flex items-center gap-2 text-white">
                     <span class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.6)]"></span>Setengah Matang
                   </span>
-                  <span class="text-xs font-mono text-emerald-200/60">Wadah 2</span>
+                  <span class="text-xs font-mono text-emerald-200/60">Titik B (Servo B)</span>
                 </div>
                 <div class="mt-3 flex items-baseline justify-between">
                   <span id="countSetengah" class="text-4xl font-bold font-mono tabular-nums text-white">0</span>
@@ -278,7 +289,7 @@
                   <span class="text-base font-semibold flex items-center gap-2 text-white">
                     <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.6)]"></span>Mentah
                   </span>
-                  <span class="text-xs font-mono text-emerald-200/60">Wadah 3</span>
+                  <span class="text-xs font-mono text-emerald-200/60">Titik A (Servo A)</span>
                 </div>
                 <div class="mt-3 flex items-baseline justify-between">
                   <span id="countMentah" class="text-4xl font-bold font-mono tabular-nums text-white">0</span>
@@ -388,6 +399,27 @@
           </div>
         </div>
 
+        <!-- Custom Date Range PDF / CSV Report Card -->
+        <div class="emerald-card rounded-2xl p-5 flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-wrap items-end gap-3">
+            <div>
+              <label for="customReportStartDate" class="block text-xs font-mono text-emerald-300/70 mb-1">Tanggal Mulai</label>
+              <input id="customReportStartDate" type="date" value="2026-12-01" class="rounded-xl bg-[#040907] border border-emerald-500/25 px-3.5 py-2 text-sm text-white font-mono focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label for="customReportEndDate" class="block text-xs font-mono text-emerald-300/70 mb-1">Tanggal Selesai</label>
+              <input id="customReportEndDate" type="date" value="2026-12-15" class="rounded-xl bg-[#040907] border border-emerald-500/25 px-3.5 py-2 text-sm text-white font-mono focus:outline-none focus:border-emerald-400" />
+            </div>
+            <button id="btnExportCustomPdf" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-[#050A08] transition cursor-pointer">
+              Unduh Rekap PDF
+            </button>
+            <button id="btnExportCustomCsv" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/15 text-white border border-emerald-500/25 transition cursor-pointer">
+              Unduh Rekap CSV
+            </button>
+          </div>
+          <span id="customReportFeedback" class="text-xs font-mono text-emerald-300/80">Pilih rentang tanggal (mis. 1–15 Des atau Nov–Des)</span>
+        </div>
+
         <!-- Sessions Table -->
         <div class="emerald-card rounded-2xl p-5 overflow-x-auto flex-1">
           <table class="w-full text-left border-collapse min-w-[820px]">
@@ -410,7 +442,70 @@
       </div>
 
       <!-- ========================================================= -->
-      <!-- PAGE 3: PENGATURAN / SETTING                              -->
+      <!-- PAGE 3: ASISTEN CHATBOT                                   -->
+      <!-- ========================================================= -->
+      <div id="page-chatbot" class="page-section hidden flex-col gap-5 flex-1">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-semibold text-white">
+              Asisten <span class="font-serif italic text-emerald-400 font-normal">Chatbot Deteksi</span>
+            </h2>
+            <p class="text-sm text-emerald-200/65 mt-1">
+              Tanyakan riwayat deteksi buah, waktu puncak buah matang, jumlah per tanggal, hingga perbandingan pasokan bulanan.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-xs font-mono text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Terhubung ke Data Sesi &amp; RTDB
+          </span>
+        </div>
+
+        <div class="emerald-card rounded-2xl p-5 flex flex-col gap-4 flex-1 min-h-[480px] max-h-[72vh]">
+          <!-- Chat Session Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-emerald-500/15">
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="chatSessionSelect" class="text-xs font-mono text-emerald-300/70">Sesi Chat:</label>
+              <select id="chatSessionSelect" class="rounded-xl bg-[#040907] border border-emerald-500/25 px-3 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-emerald-400 max-w-[240px]"></select>
+              <span id="chatSaveToast" class="text-xs font-mono text-emerald-400 opacity-0 transition-opacity">✓ Tersimpan</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnNewChatSession" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/30 cursor-pointer">+ Chat Baru</button>
+              <button id="btnSaveChatSession" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-emerald-100 border border-emerald-500/20 cursor-pointer">Simpan Sesi</button>
+              <button id="btnDeleteChatSession" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 cursor-pointer">Hapus</button>
+            </div>
+          </div>
+
+          <!-- Quick Question Chips -->
+          <div class="flex flex-wrap gap-2 pb-3 border-b border-emerald-500/15">
+            <button type="button" data-question="Kapan jumlah buah matang paling banyak dideteksi?" class="chat-quick-btn px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 border border-emerald-500/25 transition cursor-pointer">
+              Kapan buah matang paling banyak?
+            </button>
+            <button type="button" data-question="Berapa jumlah buah mentah yang masuk pada tanggal 27 bulan 12?" class="chat-quick-btn px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 border border-emerald-500/25 transition cursor-pointer">
+              Buah mentah tanggal 27 bulan 12?
+            </button>
+            <button type="button" data-question="Bulan apa yang paling banyak mendapatkan pasokan buah?" class="chat-quick-btn px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 border border-emerald-500/25 transition cursor-pointer">
+              Bulan pasokan buah terbanyak?
+            </button>
+            <button type="button" data-question="Buat laporan PDF tanggal 1-15 bulan Desember" class="chat-quick-btn px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 border border-emerald-500/25 transition cursor-pointer">
+              PDF 1-15 Desember
+            </button>
+          </div>
+
+          <!-- Messages -->
+          <div id="chatMessagesPage" class="flex-1 overflow-y-auto space-y-3 pr-1"></div>
+
+          <!-- Input Form -->
+          <form id="chatFormPage" class="flex items-center gap-2.5 pt-2 border-t border-emerald-500/15">
+            <input id="chatInputPage" type="text" placeholder="Tanyakan tentang proses deteksi buah (cth: Berapa buah mentah tanggal 27 bulan 12?)..." class="flex-1 rounded-xl bg-[#040907] border border-emerald-500/25 px-4 py-3 text-sm text-white placeholder-emerald-200/40 focus:outline-none focus:border-emerald-400" autocomplete="off" />
+            <button type="submit" class="px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-[#050A08] transition cursor-pointer shrink-0">
+              Kirim
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- PAGE 4: PENGATURAN / SETTING                              -->
       <!-- ========================================================= -->
       <div id="page-pengaturan" class="page-section hidden flex-col gap-5 flex-1">
         <div>
@@ -444,7 +539,15 @@
               </div>
               <div>
                 <label class="block text-emerald-200/80 mb-1.5 font-medium">Firebase Realtime Database URL</label>
-                <input id="setFirebaseUrl" type="text" value="https://agrisort-iarc2026-default-rtdb.firebaseio.com" class="w-full rounded-xl bg-[#040907] border border-emerald-500/25 px-3.5 py-2.5 text-white font-mono focus:outline-none focus:border-emerald-400" />
+                <input id="setFirebaseUrl" type="text" placeholder="https://agrishort-iarc2026-default-rtdb.asia-southeast1.firebasedatabase.app" class="w-full rounded-xl bg-[#040907] border border-emerald-500/25 px-3.5 py-2.5 text-white font-mono focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div>
+                <label class="block text-emerald-200/80 mb-1.5 font-medium">Firebase Config JSON <span class="text-xs text-emerald-300/60">(Tempel dari Firebase Console)</span></label>
+                <textarea id="setFirebaseConfigJson" rows="4" placeholder='{"apiKey":"...","authDomain":"...","databaseURL":"https://...","projectId":"..."}' class="w-full rounded-xl bg-[#040907] border border-emerald-500/25 px-3.5 py-2 text-xs text-white font-mono focus:outline-none focus:border-emerald-400"></textarea>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span id="fbConnectFeedback" class="text-xs font-mono text-emerald-300/70">Belum terhubung ke cloud</span>
+                <button id="btnConnectFirebase" type="button" class="px-4 py-2 rounded-full text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/30 cursor-pointer">Hubungkan Firebase</button>
               </div>
             </div>
           </div>
@@ -499,6 +602,35 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <!-- FLOATING CHATBOT WIDGET -->
+  <button id="btnFloatingChat" type="button" aria-label="Buka Asisten Chatbot" class="fixed bottom-5 right-5 z-40 w-13 h-13 p-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#050A08] shadow-[0_10px_30px_rgba(16,185,129,0.4)] transition cursor-pointer flex items-center justify-center">
+    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+    </svg>
+  </button>
+
+  <div id="floatingChatDrawer" class="hidden fixed bottom-20 right-5 z-40 w-[360px] max-w-[calc(100vw-2.5rem)] h-[480px] max-h-[75vh] emerald-card rounded-2xl flex flex-col overflow-hidden shadow-2xl border border-emerald-400/30">
+    <div class="px-4 py-3 border-b border-emerald-500/20 bg-[#040907]/90 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-semibold text-sm text-white">Asisten <span class="font-serif italic text-emerald-400 font-normal">AgriSort</span></span>
+      </div>
+      <button id="btnCloseFloatingChat" type="button" class="text-emerald-300/70 hover:text-white text-base cursor-pointer">✕</button>
+    </div>
+    <div class="px-3 py-2 border-b border-emerald-500/15 flex gap-1.5 overflow-x-auto">
+      <button type="button" data-question="Kapan jumlah buah matang paling banyak dideteksi?" class="chat-quick-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 border border-emerald-500/25 cursor-pointer">Puncak matang?</button>
+      <button type="button" data-question="Berapa jumlah buah mentah yang masuk pada tanggal 27 bulan 12?" class="chat-quick-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 border border-emerald-500/25 cursor-pointer">Mentah 27/12?</button>
+      <button type="button" data-question="Bulan apa yang paling banyak mendapatkan pasokan buah?" class="chat-quick-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 border border-emerald-500/25 cursor-pointer">Bulan terbanyak?</button>
+    </div>
+    <div id="chatMessagesDrawer" class="flex-1 overflow-y-auto p-3 space-y-2.5"></div>
+    <form id="chatFormDrawer" class="p-2.5 border-t border-emerald-500/15 bg-[#040907]/80 flex gap-2">
+      <input id="chatInputDrawer" type="text" placeholder="Tanya data deteksi buah..." class="flex-1 rounded-xl bg-[#050A08] border border-emerald-500/25 px-3 py-2 text-xs text-white placeholder-emerald-200/40 focus:outline-none focus:border-emerald-400" autocomplete="off" />
+      <button type="submit" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-[#050A08] cursor-pointer">Kirim</button>
+    </form>
+  </div>
+
+  <script src="firebase-sync.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+  <script src="chatbot.js?v=1"></script>
 </body>
 </html>
